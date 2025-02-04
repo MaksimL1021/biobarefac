@@ -1,0 +1,17 @@
+2025-02-04 21:00:17,994 - auth_logger - INFO - Attempting to login user with email: mlongus1021@gmail.com
+2025-02-04 21:00:18,494 - auth_logger - INFO - User logged in successfully: mlongus1021@gmail.com
+2025-02-04 21:10:57,059 - auth_logger - INFO - Attempting to login user with email: mlongus102@gmail.com
+2025-02-04 21:10:57,209 - auth_logger - WARNING - Login failed: Invalid credentials for email mlongus102@gmail.com
+2025-02-04 21:11:20,385 - auth_logger - INFO - Attempting to login user with email: mlongus1021@gmail.com
+2025-02-04 21:11:20,721 - auth_logger - INFO - User logged in successfully: mlongus1021@gmail.com
+2025-02-04 21:17:01,104 - auth_logger - INFO - Password reset requested for email: mlongus1021@gmail.com
+2025-02-04 21:17:01,909 - auth_logger - INFO - Password updated successfully for email: mlongus1021@gmail.com
+2025-02-04 21:17:12,570 - auth_logger - INFO - Password reset requested for email: mlongus1021@gmal.com
+2025-02-04 21:17:12,575 - auth_logger - WARNING - Password reset failed: user with email mlongus1021@gmal.com not found
+2025-02-04 21:26:32,191 - auth_logger - WARNING - Passwords do not match: 525252 != 525251
+2025-02-04 21:27:00,962 - auth_logger - INFO - Password reset requested for email: mlongus1021@gmail.com
+2025-02-04 21:27:00,963 - auth_logger - INFO - New password: 525252, Confirm password: 525252
+2025-02-04 21:27:00,963 - auth_logger - INFO - Received data: {'email': 'mlongus1021@gmail.com', 'new_password': '525252', 'confirm_password': '525252'}
+2025-02-04 21:27:01,420 - auth_logger - INFO - Password updated successfully for email: mlongus1021@gmail.com
+2025-02-04 21:29:22,946 - auth_logger - INFO - Password reset requested for email: mlongus1021@gmail.com
+2025-02-04 21:29:22,946 - auth_logger - INFO - Received data: {'email': 'mlongus1021@gmail.com', 'new_password': '***', 'confirm_password': '***'}
