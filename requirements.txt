@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+sqlalchemy
+alembic
+pydantic[email]
+python-jose
+passlib[bcrypt]
+python-dotenv
+psycopg2-binary
+fastapi-mail

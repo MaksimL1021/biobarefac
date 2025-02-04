@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:17.2
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 0078927necid89
+      POSTGRES_DB: bioba
+    ports:
+      - "5433:5432"  # Внешний порт 5433, внутренний порт 5432
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db.sql:/docker-entrypoint-initdb.d/db.sql
+
+  auth:
+    build:
+      context: .
+      dockerfile: app/services/auth/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://postgres:0078927necid89@db:5432/bioba  # Внутренний порт 5432
+      SECRET_KEY: bioba
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+    depends_on:
+      - db
+    ports:
+      - "8001:8001"
+    command: >
+      /bin/bash -c "
+      sleep 20;
+      alembic upgrade head;
+      uvicorn app.services.auth.main:app --host 0.0.0.0 --port 8001
+      "
+
+volumes:
+  postgres_data:
