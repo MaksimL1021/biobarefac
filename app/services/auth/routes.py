@@ -1,10 +1,9 @@
-# app/services/auth/routes.py
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from ...db.session import get_db
 from ...services.auth import models, schemas
 from ...core.security import create_access_token, get_password_hash, verify_password
-# from ...core.email import send_verification_email
+from ...core.email_utils import send_verification_email
 from datetime import timedelta
 from ...core.config import settings
 from ...core.logging import logger
@@ -12,6 +11,9 @@ import random
 import string
 
 router = APIRouter()
+
+def generate_verification_code(length=6):
+    return ''.join(random.choices(string.ascii_uppercase + string.digits, k=length))
 
 @router.post("/register", response_model=schemas.Token)
 async def register(user: schemas.UserCreate, db: Session = Depends(get_db)):
@@ -45,7 +47,10 @@ async def register(user: schemas.UserCreate, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(db_user)
     
-   
+    verification_code = generate_verification_code()
+    # Отправка верификационного email
+    send_verification_email(user.email, verification_code)
+    logger.info(f"Verification email sent to {user.email}")
     
     access_token_expires = timedelta(minutes=settings.access_token_expire_minutes)
     access_token = create_access_token(
@@ -53,7 +58,6 @@ async def register(user: schemas.UserCreate, db: Session = Depends(get_db)):
     )
     logger.info(f"User registered successfully: {user.email}")
     return {"access_token": access_token, "token_type": "bearer"}
-
 
 @router.post("/login", response_model=schemas.Token)
 def login(user: schemas.UserLogin, db: Session = Depends(get_db)):
