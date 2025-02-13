@@ -1,5 +1,5 @@
 # app/services/auth/models.py
-from sqlalchemy import Column, Integer, String, ForeignKey
+from sqlalchemy import Column, Integer, String, ForeignKey, Boolean
 from sqlalchemy.orm import relationship
 from ...db.session import Base
 
@@ -14,7 +14,8 @@ class User(Base):
     email = Column(String, unique=True, index=True)
     telegram = Column(String, unique=True, index=True, nullable=True)
     hashed_password = Column(String)
-    verification_codes = relationship("VerificationCode", back_populates="user")
+    is_active = Column(Boolean, default=True)
+    is_verified = Column(Boolean, default=False)
 
 class VerificationCode(Base):
     __tablename__ = "verification_codes"
@@ -23,3 +24,5 @@ class VerificationCode(Base):
     code = Column(String, index=True)
     user_id = Column(Integer, ForeignKey('users.id'))
     user = relationship("User", back_populates="verification_codes")
+
+User.verification_codes = relationship("VerificationCode", back_populates="user")

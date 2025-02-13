@@ -22,3 +22,21 @@
 2025-02-12 22:34:22,430 - auth_logger - INFO - Attempting to login user with email: user@example.com
 2025-02-12 22:36:02,379 - auth_logger - INFO - Attempting to login user with email: user@example.com
 2025-02-12 22:36:02,470 - auth_logger - WARNING - Login failed: Invalid credentials for email user@example.com
+2025-02-13 12:01:14,464 - auth_logger - INFO - Attempting to register user with email: mlongus1021@gmail.com
+2025-02-13 12:05:43,631 - auth_logger - INFO - Attempting to register user with email: mlongus1021@gmail.com
+2025-02-13 12:05:43,689 - auth_logger - WARNING - Registration failed: Email mlongus1021@gmail.com already registered
+2025-02-13 12:06:32,908 - auth_logger - INFO - Attempting to register user with email: mlongus1021@gmail.com
+2025-02-13 12:29:08,514 - auth_logger - INFO - Attempting to register user with email: mlongus1021@gmail.com
+2025-02-13 12:44:51,167 - auth_logger - INFO - Attempting to register user with email: kievskymaksimillian@yandex.ru
+2025-02-13 12:45:21,583 - auth_logger - INFO - Verification email sent to kievskymaksimillian@yandex.ru
+2025-02-13 12:51:43,005 - auth_logger - INFO - Attempting to register user with email: kievskymaksimillian@yandex.ru
+2025-02-13 12:52:13,387 - auth_logger - INFO - Verification email sent to kievskymaksimillian@yandex.ru
+2025-02-13 13:03:00,182 - auth_logger - INFO - Attempting to register user with email: kievskymaksimillian@yandex.ru
+2025-02-13 13:03:30,582 - auth_logger - INFO - Verification email sent to kievskymaksimillian@yandex.ru
+2025-02-13 13:07:15,858 - auth_logger - INFO - User email confirmed successfully: kievskymaksimillian@yandex.ru
+2025-02-13 13:10:39,765 - auth_logger - INFO - Attempting to login user with email: kievskymaksimillian@yandex.ru
+2025-02-13 13:10:40,044 - auth_logger - INFO - User logged in successfully: kievskymaksimillian@yandex.ru
+2025-02-13 13:16:41,139 - auth_logger - INFO - Attempting to register user with email: mlongus1021@gmail.com
+2025-02-13 13:16:41,152 - auth_logger - WARNING - Registration failed: Telegram @boominati_wave already registered
+2025-02-13 13:16:46,423 - auth_logger - INFO - Attempting to register user with email: mlongus1021@gmail.com
+2025-02-13 13:17:16,762 - auth_logger - INFO - Verification email sent to mlongus1021@gmail.com

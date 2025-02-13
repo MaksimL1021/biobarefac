@@ -7,7 +7,7 @@ from ..core.config import settings
 
 def send_verification_email(email: EmailStr, code: str):
     msg = MIMEMultipart()
-    msg['From'] = settings.MAIL_USERNAME
+    msg['From'] = settings.mail_username
     msg['To'] = email
     msg['Subject'] = "Email Verification"
 
@@ -17,9 +17,9 @@ def send_verification_email(email: EmailStr, code: str):
     try:
         server = smtplib.SMTP('smtp.gmail.com', 587)
         server.starttls()
-        server.login(settings.MAIL_USERNAME, settings.MAIL_PASSWORD)
+        server.login(settings.mail_username, settings.mail_password)
         text = msg.as_string()
-        server.sendmail(settings.MAIL_USERNAME, email, text)
+        server.sendmail(settings.mail_username, email, text)
         server.quit()
         print("Email sent successfully")
     except Exception as e:

@@ -19,23 +19,6 @@ class UserCreate(BaseModel):
             raise ValueError('Invalid phone number format')
         return v
 
-    @validator('telegram')
-    def validate_telegram(cls, v):
-        if v and not re.match(r'^@[A-Za-z0-9_]{5,32}$', v):
-            raise ValueError('Invalid telegram username format')
-        return v
-
-class UserLogin(BaseModel):
-    email: EmailStr
-    password: str
-
-class Token(BaseModel):
-    access_token: str
-    token_type: str
-
-class TokenData(BaseModel):
-    email: Optional[str] = None
-
 class PasswordReset(BaseModel):
     email: EmailStr
     new_password: str
@@ -47,3 +30,21 @@ class PasswordReset(BaseModel):
             logger.warning(f"Passwords do not match for email: {values.get('email', 'unknown')}")
             raise ValueError("Passwords do not match")
         return v
+
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str
+
+class UserConfirm(BaseModel):
+    email: EmailStr
+    code: str
+
+class VerificationResponse(BaseModel):
+    detail: str
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+
+class TokenData(BaseModel):
+    email: Optional[str] = None
